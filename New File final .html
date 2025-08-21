@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kerala Lottery</title>
+  <style>
+    :root{--brand:#0ea5e9;--brand2:#0284c7;--ok:#10b981;--bg:#0b1220;--card:#0f172a;--line:#1f2937;--text:#e5e7eb;--muted:#94a3b8}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,Segoe UI,Inter,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+    .container{max-width:1200px;margin:0 auto;padding:14px 16px}
+    .row{display:flex;align-items:center;gap:12px}
+    .grow{flex:1}
+    .badge{border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:#0b1426}
+    .nav{display:flex;gap:10px}
+    .btn{border:1px solid var(--line);background:#111827;color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn.primary{background:var(--brand)}.btn.primary:hover{background:var(--brand2)}
+    .btn.ok{background:var(--ok)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    @media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .p{padding:14px}
+    .title{font-weight:800}
+    .muted{color:var(--muted)}
+    .hidden{display:none}
+    .hero{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.hero{grid-template-columns:1.2fr .8fr;align-items:start}}
+    .icon-tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;border:1px dashed var(--line);border-radius:14px;background:#0b1528;cursor:pointer}
+    .ticket-card .num{font-size:22px;font-weight:800;letter-spacing:1px}
+    .status{display:inline-flex;gap:6px;align-items:center;border:1px solid #0b513f;background:#052e27;color:#34d399;border-radius:10px;padding:4px 8px;font-size:12px}
+    footer{border-top:1px solid var(--line);margin-top:30px}
+    /* modal */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:100}
+    .modal{max-width:560px;width:100%;background:#0f172a;border:1px solid var(--line);border-radius:14px}
+    .input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:var(--text)}
+    .slip{border:1px dashed #334155;border-radius:12px;padding:14px;background:#0b1220}
+    .marquee{overflow:hidden;white-space:nowrap;border:1px solid var(--line);border-radius:12px;background:#0f172a}
+    .marquee .track{display:inline-block;animation:sc 28s linear infinite}
+    .marquee span{display:inline-block;padding:10px 18px}
+    @keyframes sc{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  </style>
+<style>
+  footer {
+    background: #222;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: 18px;
+  }
+  .footer-item {
+    margin-right: 25px;
+  }
+  .footer-item a {
+    color: white;
+    text-decoration: none;
+  }
+  .footer-item a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container row">
+      <div class="row" style="gap:10px">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Seal_of_Kerala.svg" alt="logo" style="width:40px;height:40px;filter:invert(90%) sepia(4%) saturate(162%) hue-rotate(179deg) brightness(103%) contrast(95%)">
+        <div>
+          <div class="title" style="font-size:20px">Kerala Lottery</div>
+          <div class="muted" style="font-size:12px">Government Of Kerala  (Official )</div>
+        </div>
+      </div>
+      <div class="grow"></div>
+      <div class="row">
+        <span class="badge">📞 +91 89819 19135</span>
+        <span class="badge">✉️ keralalottery.helpdesk@gmail.com</span>
+        <div class="nav">
+          <button class="btn" onclick="go('#/home')">Home</button>
+          <button class="btn" onclick="go('#/tickets')">Lottery Tickets</button>
+          <button class="btn" onclick="go('#/result')">Lottery Result</button>
+        </div>
+      </div>
+    </div>
+  </header>  <main class="container">
+    <section id="home">
+      <div class="marquee"><div id="topTrack" class="track"></div><div id="topTrack2" class="track" aria-hidden="true"></div></div>
+      <div style="height:16px"></div>
+      <div class="hero">
+        <div class="card"><div class="p">
+          <div class="title" style="font-size:18px">Quick Actions</div>
+          <div style="height:10px"></div>
+          <div class="grid">
+            <div class="icon-tile" onclick="go('#/tickets')">
+              <div style="font-size:36px">🎟️</div>
+              <div class="title">Lottery Tickets</div>
+              <div class="muted" style="font-size:12px">Browse & Buy</div>
+            </div>
+            <div class="icon-tile" onclick="go('#/result')">
+              <div style="font-size:36px">🏆</div>
+              <div class="title">Lottery Result</div>
+              <div class="muted" style="font-size:12px">Check & Claim</div>
+            </div>
+          </div>
+        </div></div>
+        <div class="card"><div class="p">
+          <div class="title" style="font-size:18px">Recent Winners</div>
+          <div id="winners" style="display:grid;gap:10px;margin-top:10px"></div>
+        </div></div>
+      </div>
+    </section><section id="tickets" class="hidden">
+  <div class="row" style="justify-content:space-between;align-items:end">
+    <div>
+      <div class="title" style="font-size:20px">Lottery Tickets</div>
+      <div class="muted" style="font-size:12px">Price: ₹40 / ticket</div>
+    </div>
+    <div class="row" style="gap:8px">
+      <button class="btn" onclick="downloadCSV()">📤 Download CSV</button>
+    </div>
+  </div>
+  <div style="height:12px"></div>
+  <div id="ticketsGrid" class="grid"></div>
+</section>
+
+<section id="result" class="hidden">
+  <div class="title" style="font-size:20px">Lottery Result</div>
+  <div style="height:10px"></div>
+  <div class="card"><div class="p">
+    <div class="row" style="gap:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px">
+        <div class="muted" style="font-size:12px">Lottery Number (e.g., KL7654)</div>
+        <input id="lotInput" class="input" placeholder="KL0000">
+      </div>
+      <div style="flex:1;min-width:240px">
+        <div class="muted" style="font-size:12px">Reference Number (6 digits)</div>
+        <input id="refInput" class="input" placeholder="123456" maxlength="6" inputmode="numeric">
+      </div>
+      <div>
+        <button class="btn primary" onclick="checkResult()">Check Result</button>
+      </div>
+    </div>
+    <div style="height:12px"></div>
+    <div id="resultBox" class="slip hidden"></div>
+  </div></div>
+</section>
+<!-- Font Awesome CDN (head me add karna na bhulo) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Floating Icons (Right Center) -->
+<div style="
+  position: fixed;
+  top: 30%;               /* screen ke beech */
+  right: 20px;            /* right side chipka hua */
+  transform: translateY(-50%); /* exact center karne ke liye */
+  display: flex;
+  flex-direction: column;
+  gap: 35px;              /* icons ke beech halka distance */
+  z-index: 1000;
+">
+  <!-- Call Button -->
+  <a href="tel:+918981919135" style="
+    background: #222;
+    color: white;
+    font-size: 26px; 
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+  ">
+    <i class="fas fa-phone"></i>
+  </a>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/918981919135" target="_blank" style="
+    background: #25D366;
+    color: white;
+    font-size: 28px;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+  ">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+  </main>  <footer class="container" style="padding:16px 0" class="muted">© <span id="yr"></span> Kerala Lottery •Government Of Kerala </footer>  <!-- Payment Modal -->  <div id="payModal" class="overlay">
+    <div class="modal">
+      <div class="p row" style="justify-content:space-between"><div class="title"> Payment Process</div><button class="btn" onclick="closePay()">✕</button></div>
+      <div class="p">
+        <div id="payTicket" class="slip"></div>
+        <div style="height:12px"></div>
+        <div class="row" style="gap:16px;flex-wrap:wrap;align-items:center">
+          <div>
+            <div class="muted" style="font-size:12px">Scan & Pay (₹40)</div>
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Paytm UPI QR</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 40px;
+    }
+    .card {
+      display: inline-block;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .upi-id {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+     RATAN KARMAKAR <br><br>
+    
+    <!-- QR Code -->
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=9163855009@ptsbi&pn=Ratan%20Karmakar&cu=INR" 
+         alt="Paytm UPI QR"><br>
+    
+    <!-- UPI ID -->
+    <div class="upi-id">9163855009@ptsbi</div>
+  </div>
+</body>
+</html>
+
+          </div>
+          <div style="flex:1;min-width:240px">
+            <div class="muted" style="font-size:12px">Enter Txn/UTR ID</div>
+            <input id="utr" class="input" placeholder="Transaction ID">
+            <div style="height:10px"></div>
+            <button class="btn ok" onclick="confirmPayment()">Mark as Paid</button> 
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/918981919135" target="_blank" 
+   style="background-color:#25D366; padding:10px 20px; border-radius:6px; color:white; text-decoration:none; display:inline-flex; align-items:center; gap:6px; margin-top:8px;">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+       alt="Send Payment Silp" width="15" height="15">
+  WhatsApp
+</a>
+          </div>
+        </div>
+        <div style="height:12px"></div>
+        <div id="slipBox" class="hidden">
+          <div id="slipOut" class="slip"></div>
+          <div style="height:10px"></div>
+          <button class="btn" onclick="printSlip()">🖨️ Print / Save</button>
+        </div>
+      </div>
+    </div>
+  </div>  <script>
+    const byId = id=>document.getElementById(id);
+    const go = h=>{location.hash=h; route();};
+    const fmtINR = n=> n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+    // ---------------- DATA: 200 tickets (from your list) ----------------
+    const tickets = [
+      // 1–20
+      {lottery:"KL5287", reference:"913472", prize:200000000},
+      {lottery:"KL9042", reference:"625183", prize:17650000},
+      {lottery:"KL3716", reference:"482915", prize:12500000},
+      {lottery:"KL6583", reference:"749520", prize:9600000},
+      {lottery:"KL2479", reference:"834162", prize:5200000},
+      {lottery:"KL8051", reference:"159384", prize:18500000},
+      {lottery:"KL9320", reference:"276419", prize:7400000},
+      {lottery:"KL4168", reference:"537982", prize:5100000},
+      {lottery:"KL7504", reference:"698135", prize:11400000},
+      {lottery:"KL1835", reference:"845726", prize:8900000},
+      {lottery:"KL5297", reference:"267193", prize:13400000},
+      {lottery:"KL6902", reference:"924851", prize:7800000},
+      {lottery:"KL8421", reference:"351826", prize:5600000},
+      {lottery:"KL3745", reference:"692308", prize:15000000},
+      {lottery:"KL1986", reference:"470251", prize:6300000},
+      {lottery:"KL6039", reference:"837492", prize:9700000},
+      {lottery:"KL2517", reference:"128905", prize:5200000},
+      {lottery:"KL9874", reference:"593827", prize:14200000},
+      {lottery:"KL7405", reference:"864392", prize:8800000},
+      {lottery:"KL3158", reference:"472960", prize:5100000},
+      // 21–40
+      {lottery:"KL5728", reference:"639280", prize:11800000},
+      {lottery:"KL9604", reference:"258317", prize:5200000},
+      {lottery:"KL4389", reference:"715902", prize:8700000},
+      {lottery:"KL2846", reference:"943761", prize:15600000},
+      {lottery:"KL7095", reference:"381629", prize:5400000},
+      {lottery:"KL1928", reference:"804357", prize:9800000},
+      {lottery:"KL6507", reference:"172495", prize:5100000},
+      {lottery:"KL8234", reference:"940268", prize:17800000},
+      {lottery:"KL4759", reference:"263580", prize:7400000},
+      {lottery:"KL3162", reference:"598472", prize:13400000},
+      {lottery:"KL8073", reference:"745913", prize:9100000},
+      {lottery:"KL2948", reference:"537129", prize:5900000},
+      {lottery:"KL9625", reference:"829461", prize:12400000},
+      {lottery:"KL4057", reference:"614392", prize:6700000},
+      {lottery:"KL7310", reference:"279516", prize:9900000},
+      {lottery:"KL5681", reference:"853720", prize:5400000},
+      {lottery:"KL2475", reference:"635289", prize:14800000},
+      {lottery:"KL6942", reference:"920851", prize:8800000},
+      {lottery:"KL8509", reference:"347610", prize:5200000},
+      {lottery:"KL1376", reference:"769432", prize:10900000},
+      // 41–60
+      {lottery:"KL9271", reference:"540982", prize:12500000},
+      {lottery:"KL3186", reference:"879412", prize:5800000},
+      {lottery:"KL6402", reference:"253791", prize:9400000},
+      {lottery:"KL7589", reference:"691203", prize:5100000},
+      {lottery:"KL2057", reference:"824369", prize:15400000},
+      {lottery:"KL9823", reference:"375108", prize:8900000},
+      {lottery:"KL4135", reference:"962847", prize:7200000},
+      {lottery:"KL8764", reference:"184529", prize:5200000},
+      {lottery:"KL2597", reference:"608314", prize:11300000},
+      {lottery:"KL7301", reference:"492817", prize:9600000},
+      {lottery:"KL5948", reference:"735280", prize:6700000},
+      {lottery:"KL8260", reference:"214395", prize:10500000},
+      {lottery:"KL3417", reference:"958402", prize:5900000},
+      {lottery:"KL9705", reference:"641283", prize:13900000},
+      {lottery:"KL4829", reference:"739516", prize:8800000},
+      {lottery:"KL2508", reference:"863294", prize:5100000},
+      {lottery:"KL7694", reference:"342189", prize:14700000},
+      {lottery:"KL6213", reference:"918547", prize:9700000},
+      {lottery:"KL4078", reference:"536201", prize:5400000},
+      {lottery:"KL8951", reference:"763958", prize:11000000},
+      // 61–80
+      {lottery:"KL5342", reference:"829617", prize:9400000},
+      {lottery:"KL1785", reference:"652093", prize:5600000},
+      {lottery:"KL9628", reference:"307521", prize:12500000},
+      {lottery:"KL4017", reference:"984253", prize:5100000},
+      {lottery:"KL7563", reference:"218947", prize:14200000},
+      {lottery:"KL2950", reference:"730186", prize:7800000},
+      {lottery:"KL6804", reference:"549321", prize:13300000},
+      {lottery:"KL8427", reference:"691824", prize:8800000},
+      {lottery:"KL2391", reference:"803579", prize:5900000},
+      {lottery:"KL5706", reference:"935720", prize:9700000},
+      {lottery:"KL1842", reference:"261593", prize:15400000},
+      {lottery:"KL9063", reference:"748192", prize:6400000},
+      {lottery:"KL4728", reference:"518429", prize:9100000},
+      {lottery:"KL3579", reference:"824607", prize:5200000},
+      {lottery:"KL6934", reference:"279135", prize:11800000},
+      {lottery:"KL8205", reference:"460239", prize:8600000},
+      {lottery:"KL2459", reference:"972610", prize:5300000},
+      {lottery:"KL7318", reference:"583129", prize:13900000},
+      {lottery:"KL6097", reference:"826471", prize:8900000},
+      {lottery:"KL9824", reference:"314682", prize:5100000},
+      // 81–100
+      {lottery:"KL7281", reference:"946520", prize:13200000},
+      {lottery:"KL3957", reference:"275819", prize:8800000},
+      {lottery:"KL8624", reference:"639582", prize:5700000},
+      {lottery:"KL2409", reference:"713495", prize:12500000},
+      {lottery:"KL6193", reference:"582071", prize:9200000},
+      {lottery:"KL5870", reference:"164293", prize:6400000},
+      {lottery:"KL9731", reference:"824960", prize:15400000},
+      {lottery:"KL4528", reference:"390521", prize:7800000},
+      {lottery:"KL7014", reference:"952183", prize:5200000},
+      {lottery:"KL2847", reference:"643702", prize:11800000},
+      {lottery:"KL5379", reference:"821954", prize:8700000},
+      {lottery:"KL1682", reference:"294730", prize:5400000},
+      {lottery:"KL9806", reference:"760259", prize:13900000},
+      {lottery:"KL4139", reference:"835492", prize:9100000},
+      {lottery:"KL7925", reference:"472061", prize:5800000},
+      {lottery:"KL2693", reference:"963284", prize:10500000},
+      {lottery:"KL6502", reference:"538129", prize:6700000},
+      {lottery:"KL8947", reference:"724890", prize:10900000},
+      {lottery:"KL3150", reference:"286519", prize:5600000},
+      {lottery:"KL7436", reference:"915204", prize:9900000},
+      // 101–120
+      {lottery:"KL5823", reference:"743109", prize:8700000},
+      {lottery:"KL2968", reference:"520873", prize:12400000},
+      {lottery:"KL7305", reference:"198246", prize:6500000},
+      {lottery:"KL8472", reference:"952761", prize:9100000},
+      {lottery:"KL1639", reference:"285704", prize:5800000},
+      {lottery:"KL9047", reference:"637819", prize:13400000},
+      {lottery:"KL4720", reference:"891352", prize:7700000},
+      {lottery:"KL6891", reference:"743560", prize:5300000},
+      {lottery:"KL2856", reference:"319258", prize:14900000},
+      {lottery:"KL9504", reference:"806124", prize:8800000},
+      {lottery:"KL3719", reference:"264983", prize:5600000},
+      {lottery:"KL8125", reference:"915726", prize:9900000},
+      {lottery:"KL5397", reference:"471238", prize:12500000},
+      {lottery:"KL6248", reference:"837510", prize:6500000},
+      {lottery:"KL1782", reference:"209345", prize:10600000},
+      {lottery:"KL9871", reference:"592481", prize:7400000},
+      {lottery:"KL4503", reference:"861970", prize:5100000},
+      {lottery:"KL2649", reference:"703582", prize:13900000},
+      {lottery:"KL7058", reference:"348192", prize:9300000},
+      {lottery:"KL8935", reference:"921608", prize:5700000},
+      // 121–140
+      {lottery:"KL4726", reference:"836251", prize:11800000},
+      {lottery:"KL6593", reference:"295740", prize:9200000},
+      {lottery:"KL1847", reference:"763591", prize:5800000},
+      {lottery:"KL9052", reference:"427186", prize:14500000},
+      {lottery:"KL3786", reference:"892473", prize:7500000},
+      {lottery:"KL8410", reference:"539208", prize:5300000},
+      {lottery:"KL2675", reference:"601928", prize:9600000},
+      {lottery:"KL7308", reference:"143857", prize:5100000},
+      {lottery:"KL5892", reference:"804293", prize:11000000},
+      {lottery:"KL2147", reference:"968532", prize:6900000},
+      {lottery:"KL9879", reference:"372641", prize:12400000},
+      {lottery:"KL4536", reference:"850293", prize:8700000},
+      {lottery:"KL6205", reference:"591380", prize:5700000},
+      {lottery:"KL8957", reference:"279416", prize:13800000},
+      {lottery:"KL3184", reference:"942687", prize:9300000},
+      {lottery:"KL7540", reference:"614395", prize:5600000},
+      {lottery:"KL2903", reference:"872160", prize:10100000},
+      {lottery:"KL8671", reference:"325971", prize:7700000},
+      {lottery:"KL4358", reference:"958420", prize:5200000},
+      {lottery:"KL7029", reference:"186452", prize:14900000},
+      // 141–160
+      {lottery:"KL5841", reference:"947320", prize:12500000},
+      {lottery:"KL2796", reference:"618452", prize:8800000},
+      {lottery:"KL9362", reference:"305874", prize:5200000},
+      {lottery:"KL4137", reference:"729518", prize:13800000},
+      {lottery:"KL8750", reference:"954721", prize:7400000},
+      {lottery:"KL3204", reference:"482619", prize:9100000},
+      {lottery:"KL7682", reference:"207395", prize:5600000},
+      {lottery:"KL2547", reference:"836920", prize:12400000},
+      {lottery:"KL6971", reference:"542318", prize:6400000},
+      {lottery:"KL1895", reference:"983257", prize:15400000},
+      {lottery:"KL9208", reference:"421693", prize:7700000},
+      {lottery:"KL3481", reference:"596204", prize:5300000},
+      {lottery:"KL8617", reference:"817395", prize:9900000},
+      {lottery:"KL4750", reference:"268153", prize:5700000},
+      {lottery:"KL6924", reference:"905281", prize:14900000},
+      {lottery:"KL2439", reference:"357804", prize:8800000},
+      {lottery:"KL5176", reference:"642395", prize:6200000},
+      {lottery:"KL8032", reference:"719846", prize:9400000},
+      {lottery:"KL1654", reference:"591783", prize:5100000},
+      {lottery:"KL9247", reference:"836120", prize:13200000},
+      // 161–180
+      {lottery:"KL5782", reference:"941268", prize:12400000},
+      {lottery:"KL3069", reference:"528719", prize:7700000},
+      {lottery:"KL8921", reference:"187654", prize:5600000},
+      {lottery:"KL4715", reference:"964320", prize:13900000},
+      {lottery:"KL2573", reference:"743892", prize:8800000},
+      {lottery:"KL6908", reference:"235719", prize:5100000},
+      {lottery:"KL8452", reference:"619837", prize:11800000},
+      {lottery:"KL3824", reference:"790452", prize:9700000},
+      {lottery:"KL9716", reference:"452803", prize:5400000},
+      {lottery:"KL1435", reference:"928516", prize:10500000},
+      {lottery:"KL8049", reference:"317628", prize:6700000},
+      {lottery:"KL2658", reference:"581924", prize:9300000},
+      {lottery:"KL7360", reference:"849257", prize:6400000},
+      {lottery:"KL4987", reference:"192843", prize:15400000},
+      {lottery:"KL8725", reference:"760293", prize:7100000},
+      {lottery:"KL3548", reference:"624891", prize:5200000},
+      {lottery:"KL6291", reference:"835920", prize:9900000},
+      {lottery:"KL2874", reference:"278163", prize:5700000},
+      {lottery:"KL9538", reference:"962508", prize:14200000},
+      {lottery:"KL4106", reference:"356279", prize:8900000},
+      // 181–200
+      {lottery:"KL5983", reference:"712946", prize:12700000},
+      {lottery:"KL2407", reference:"985123", prize:8600000},
+      {lottery:"KL8742", reference:"361892", prize:5400000},
+      {lottery:"KL3159", reference:"729605", prize:14900000},
+      {lottery:"KL9628", reference:"418237", prize:7800000},
+      {lottery:"KL4871", reference:"690528", prize:9300000},
+      {lottery:"KL7534", reference:"205819", prize:5200000},
+      {lottery:"KL1296", reference:"874352", prize:11800000},
+      {lottery:"KL8062", reference:"597413", prize:6700000},
+      {lottery:"KL2749", reference:"941285", prize:10100000},
+      {lottery:"KL9358", reference:"326794", prize:5600000},
+      {lottery:"KL4217", reference:"872195", prize:14500000},
+      {lottery:"KL6875", reference:"503182", prize:7500000},
+      {lottery:"KL1582", reference:"694208", prize:9100000},
+      {lottery:"KL8429", reference:"287541", prize:5100000},
+      {lottery:"KL3964", reference:"973652", prize:12400000},
+      {lottery:"KL7205", reference:"416928", prize:6400000},
+      {lottery:"KL2817", reference:"582091", prize:8700000},
+      {lottery:"KL9653", reference:"759624", prize:5300000},
+      {lottery:"KL4398", reference:"198475", prize:13800000}
+    ];
+
+    // ---------------- ROUTER ----------------
+    function route(){
+      const h = location.hash || '#/home';
+      ['home','tickets','result'].forEach(id=>byId(id).classList.add('hidden'));
+      if(h.startsWith('#/home')) byId('home').classList.remove('hidden');
+      if(h.startsWith('#/tickets')) byId('tickets').classList.remove('hidden');
+      if(h.startsWith('#/result')) byId('result').classList.remove('hidden');
+    }
+    window.addEventListener('hashchange', route);
+
+    // ---------------- RENDER ----------------
+    function renderTickets(){
+      const grid = byId('ticketsGrid');
+      grid.innerHTML = tickets.map(t=>`<div class="card ticket-card"><div class="p">
+          <div class="muted" style="font-size:12px">Lottery Number</div>
+          <div class="num">${t.lottery}</div>
+          <div class="status" style="margin:8px 0">● Active</div>
+          <button class="btn primary" onclick="buy('${t.lottery}')">Buy Now – ₹40</button>
+        </div></div>`).join('');
+    }
+
+    function renderTop(){
+      const top = [...tickets].sort((a,b)=>b.prize-a.prize).slice(0,10);
+      const track = top.map(t=>`<span>🏆 <strong>${t.lottery}</strong> • ₹${fmtINR(t.prize)}</span>`).join('');
+      byId('topTrack').innerHTML = track + track;
+      byId('topTrack2').innerHTML = track + track;
+      const win = byId('winners');
+      win.innerHTML = top.map((t,i)=>`<div style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;background:#0f172a">
+        <img src="https://i.pravatar.cc/100?img=${(i+11)%70}" style="width:42px;height:42px;border-radius:10px"/>
+        <div>
+          <div style="font-weight:700">Winner #${i+1}</div>
+          <div class="muted" style="font-size:12px">${t.lottery} • ₹${fmtINR(t.prize)}</div>
+        </div>
+      </div>`).join('');
+    }
+
+    // ---------------- BUY FLOW ----------------
+    let currentTicket=null;
+    function buy(lot){
+      currentTicket = tickets.find(t=>t.lottery===lot);
+      if(!currentTicket) return alert('Ticket not found');
+      byId('payTicket').innerHTML = `<div><strong>Ticket</strong>: ${currentTicket.lottery}</div>
+        <div><strong></strong></div>
+        <div><strong>Price</strong>: ₹40</div>
+        <div><strong></strong></div>`;
+      byId('slipBox').classList.add('hidden');
+      byId('utr').value='';
+      byId('payModal').style.display='flex';
+    }
+    function closePay(){byId('payModal').style.display='none'}
+    function confirmPayment(){
+      const utr = byId('utr').value.trim();
+      if(!utr) return alert('Enter Txn/UTR ID');
+      const ts = new Date().toLocaleString();
+      byId('slipOut').innerHTML = `<div class="muted" style="font-size:12px">Payment Receipt</div>
+        <div class="title" style="font-size:18px">Lottery Purchase Slip</div>
+        <div style="height:8px"></div>
+        <div><strong>Ticket</strong>: ${currentTicket.lottery}</div>
+        <div><strong>Reference</strong>: ${currentTicket.reference}</div>
+        <div><strong>Amount Paid</strong>: ₹40</div>
+        <div><strong>Txn/UTR</strong>: ${utr}</div>
+        <div><strong>Date</strong>: ${ts}</div>`;
+      byId('slipBox').classList.remove('hidden');
+    }
+    function printSlip(){
+      const w = window.open('', '_blank');
+      w.document.write(`<html><head><title>Lottery Slip</title><style>body{font-family:Segoe UI,Arial;padding:18px} .slip{border:1px solid #ccc;border-radius:12px;padding:14px}</style></head><body><div class="slip">${byId('slipOut').innerHTML}</div></body></html>`);w.document.close(); w.print();
+}
+
+// ---------------- RESULT CHECK ----------------
+function checkResult(){
+  const lot = byId('lotInput').value.trim().toUpperCase();
+  const ref = byId('refInput').value.trim();
+  if(!/^([A-Z]{2})\d{4}$/.test(lot)) return alert('Enter valid Lottery Number (e.g., KL7654)');
+  if(!/^\d{6}$/.test(ref)) return alert('Enter 6-digit Reference');
+  const t = tickets.find(x=>x.lottery===lot && x.reference===ref);
+  const box = byId('resultBox');
+  box.classList.remove('hidden');
+  if(!t){
+    box.innerHTML = `<div style="color:#fca5a5">❌ No match found. Please recheck details.</div>`; return;
+  }
+  box.innerHTML = `
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="font-size:22px">🎉 <strong>Congratulations!</strong></div><span class="status">Verified</span></div>
+    <div style="height:10px"></div>
+    <div><strong>Lottery</strong>: ${t.lottery}</div>
+    <div><strong>Reference</strong>: ${t.reference}</div>
+    <div><strong>Prize</strong>: ₹${fmtINR(t.prize)}</div>
+    <div style="height:10px"></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <input class="input" placeholder="Name" style="flex:1;min-width:200px">
+      <input class="input" placeholder="Mobile Number" style="flex:1;min-width:200px" inputmode="tel">
+      <input class="input" placeholder="Email (optional)" style="flex:1;min-width:200px" type="email">
+      <input class="input" placeholder="Street" style="flex:1;min-width:200px">
+      <input class="input" placeholder="State" style="flex:1;min-width:200px">
+      <button class="btn ok">Submit Claim</button>
+    </div>`;
+}
+
+// ---------------- CSV EXPORT ----------------
+function downloadCSV(){
+  const header = 'lottery,reference,prize\n';
+  const body = tickets.map(t=>`${t.lottery},${t.reference},${t.prize}`).join('\n');
+  const blob = new Blob([header+body],{type:'text/csv'}); const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='tickets.csv'; a.click(); URL.revokeObjectURL(url);
+}
+
+// Boot
+document.getElementById('yr').textContent = new Date().getFullYear();
+function init(){route(); renderTickets(); renderTop();}
+window.addEventListener('load', init);
+
+  </script>
+</body>
+</html>
